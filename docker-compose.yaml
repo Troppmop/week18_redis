@@ -13,6 +13,11 @@ services:
       - '6379:6379'
     volumes:
       - redis-data:/data/
+  producer:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    container_name: producer-18-test
 volumes:
   mongo-data:
   redis-data:
