@@ -18,11 +18,18 @@ services:
       context: ./
       dockerfile: Dockerfile
     container_name: producer-18-test
+    environment:
+      REDIS_HOST: localhost
+      MONGO_URL: mongodb://localhost:27017
+
   consumer:
     build:
       context: ./
       dockerfile: Dockerfile
     container_name: consumer-18-test
+    environment:
+      REDIS_HOST: localhost
+
 volumes:
   mongo-data:
   redis-data:
