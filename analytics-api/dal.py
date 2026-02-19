@@ -3,11 +3,12 @@ from mongo_connection import mongo_client
 from redis_connection import redis_client
 
 def border_priority():
-    data = json.loads(redis_client.get(name='border_priority'))
+    data = redis_client.get(name='border_priority')
     if data is None:
-        data = mongo_client.aggregate({'$group':{'_id':'$border', 'border_count': {'$count': {'priority': 'URGENT'}}}}).to_list()
+        data = mongo_client.aggregate([{'$group':{'_id':'$border', 'border_count': {'$count': {'priority': 'URGENT'}}}}]).to_list()
         redis_client.set(name='border_priority', value=data)
-    
+    else:
+        data = json.loads(data)
     return data
 
 def urgent_zones():

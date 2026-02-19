@@ -19,8 +19,8 @@ services:
       dockerfile: Dockerfile
     container_name: producer-18-test
     environment:
-      REDIS_HOST: localhost
-      MONGO_URL: mongodb://localhost:27017
+      REDIS_HOST: redis-18-test
+      
 
   consumer:
     build:
@@ -28,7 +28,8 @@ services:
       dockerfile: Dockerfile
     container_name: consumer-18-test
     environment:
-      REDIS_HOST: localhost
+      REDIS_HOST: redis-18-test
+      MONGO_URL: mongodb://mongo-18-test:27017
   analytics-api:
     build:
       context: ./analytics-api
@@ -37,8 +38,8 @@ services:
     ports:
       - '8000:8000'
     environment:
-      REDIS_HOST: localhost
-      MONGO_URL: mongodb://localhost:27017
+      REDIS_HOST: redis-18-test
+      MONGO_URL: mongodb://mongo-18-test:27017
 volumes:
   mongo-data:
   redis-data:
