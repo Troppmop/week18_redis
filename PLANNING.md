@@ -21,3 +21,10 @@ sample data:
     "visibility_quality": 0.67
   }
 
+route 3 ranges from fence
+1-300 m inclusive - close
+301-800 m inclusive - medium
+801-1500 m inclusive - far
+
+
+
