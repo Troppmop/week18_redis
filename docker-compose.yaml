@@ -18,6 +18,11 @@ services:
       context: ./
       dockerfile: Dockerfile
     container_name: producer-18-test
+  consumer:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    container_name: consumer-18-test
 volumes:
   mongo-data:
   redis-data:
